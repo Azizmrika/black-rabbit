@@ -1,0 +1,2057 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, user-scalable=yes">
+    <title>Black Rabbit Coffee Shop - Menu Digital</title>
+    <link rel="icon" type="image/jpeg" href="black.jpg">
+    <style>
+        /* RESET ET CONFIGURATION DE BASE */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        html {
+            scroll-behavior: smooth;
+            scroll-padding-top: 80px;
+            font-size: 16px;
+        }
+
+        body {
+            font-family: 'Impact', 'Arial Black', 'Montserrat', sans-serif;
+            color: white;
+            overflow-x: hidden;
+            position: relative;
+            min-height: 100vh;
+            background: #000;
+            text-rendering: optimizeLegibility;
+            -webkit-font-smoothing: antialiased;
+            -moz-osx-font-smoothing: grayscale;
+        }
+
+        /* BACKGROUND PRINCIPAL AVEC ANIMATIONS */
+        .hero-background {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -3;
+            overflow: hidden;
+        }
+
+        .hero-background::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: 
+                linear-gradient(45deg, 
+                    rgba(0, 0, 0, 0.92) 0%, 
+                    rgba(26, 26, 26, 0.88) 50%, 
+                    rgba(0, 0, 0, 0.92) 100%),
+                url('black.jpg');
+            background-size: cover;
+            background-position: center;
+            background-repeat: no-repeat;
+            background-attachment: fixed;
+            animation: subtleZoom 40s ease-in-out infinite alternate;
+            filter: brightness(0.85) contrast(1.15);
+            will-change: transform, filter;
+        }
+
+        /* EFFET DE PARTICULES AVANCÉ */
+        .particles-container {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -2;
+            pointer-events: none;
+        }
+
+        .particle {
+            position: absolute;
+            background: radial-gradient(circle, rgba(139, 123, 255, 0.15) 0%, transparent 70%);
+            border-radius: 50%;
+            animation: floatParticle 25s infinite linear;
+            opacity: 0;
+            will-change: transform, opacity;
+        }
+
+        /* TEXTE FLOTTANT ANIMÉ */
+        .floating-text {
+            position: absolute;
+            font-size: clamp(3rem, 8vw, 6rem);
+            font-weight: 900;
+            opacity: 0.04;
+            color: white;
+            pointer-events: none;
+            z-index: -1;
+            animation: floatingText 25s infinite linear;
+            text-transform: uppercase;
+            letter-spacing: clamp(5px, 2vw, 15px);
+            text-shadow: 
+                0 0 30px rgba(139, 123, 255, 0.3),
+                0 0 60px rgba(139, 123, 255, 0.2);
+            white-space: nowrap;
+            font-family: 'Impact', 'Arial Black', sans-serif;
+        }
+
+        /* ANIMATIONS */
+        @keyframes subtleZoom {
+            0% {
+                transform: scale(1) translateY(0px);
+                filter: brightness(0.85) contrast(1.15) hue-rotate(0deg);
+            }
+            25% {
+                transform: scale(1.03) translateY(-5px);
+                filter: brightness(0.9) contrast(1.2) hue-rotate(2deg);
+            }
+            50% {
+                transform: scale(1.05) translateY(-10px);
+                filter: brightness(0.95) contrast(1.25) hue-rotate(5deg);
+            }
+            75% {
+                transform: scale(1.03) translateY(-5px);
+                filter: brightness(0.9) contrast(1.2) hue-rotate(2deg);
+            }
+            100% {
+                transform: scale(1) translateY(0px);
+                filter: brightness(0.85) contrast(1.15) hue-rotate(0deg);
+            }
+        }
+
+        @keyframes floatParticle {
+            0% {
+                transform: translateY(110vh) translateX(-10vw) rotate(0deg) scale(0.5);
+                opacity: 0;
+            }
+            10% {
+                opacity: 0.6;
+            }
+            90% {
+                opacity: 0.6;
+            }
+            100% {
+                transform: translateY(-100px) translateX(110vw) rotate(720deg) scale(1.2);
+                opacity: 0;
+            }
+        }
+
+        @keyframes floatingText {
+            0% {
+                transform: translateX(-100%) translateY(-50%) rotate(-5deg);
+            }
+            100% {
+                transform: translateX(100vw) translateY(-50%) rotate(5deg);
+            }
+        }
+
+        @keyframes slideDown {
+            from {
+                transform: translateY(-100%);
+                opacity: 0;
+            }
+            to {
+                transform: translateY(0);
+                opacity: 1;
+            }
+        }
+
+        @keyframes float {
+            0%, 100% { 
+                transform: translateY(0) rotate(0deg); 
+            }
+            50% { 
+                transform: translateY(-20px) rotate(5deg); 
+            }
+        }
+
+        @keyframes shimmer {
+            0% { 
+                background-position: -200% center; 
+            }
+            100% { 
+                background-position: 200% center; 
+            }
+        }
+
+        @keyframes fadeInScale {
+            from {
+                opacity: 0;
+                transform: scale(0.95) translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: scale(1) translateY(0);
+            }
+        }
+
+        @keyframes shine {
+            0% { transform: rotate(0deg) translate(-50%, -50%); }
+            100% { transform: rotate(360deg) translate(-50%, -50%); }
+        }
+
+        @keyframes pulse {
+            0%, 100% { 
+                transform: scale(1); 
+                box-shadow: 0 10px 30px rgba(139, 123, 255, 0.3);
+            }
+            50% { 
+                transform: scale(1.02); 
+                box-shadow: 0 15px 40px rgba(139, 123, 255, 0.4);
+            }
+        }
+
+        @keyframes glow {
+            0%, 100% { 
+                box-shadow: 0 0 20px rgba(139, 123, 255, 0.3); 
+            }
+            50% { 
+                box-shadow: 0 0 40px rgba(139, 123, 255, 0.6); 
+            }
+        }
+
+        /* HEADER */
+        .header {
+            background: linear-gradient(135deg, 
+                rgba(0, 0, 0, 0.85) 0%, 
+                rgba(26, 26, 26, 0.92) 100%);
+            padding: clamp(1.5rem, 4vw, 2.5rem);
+            text-align: center;
+            border-bottom: 3px solid #8b7bff;
+            animation: slideDown 0.8s ease-out;
+            position: relative;
+            backdrop-filter: blur(10px) saturate(180%);
+            -webkit-backdrop-filter: blur(10px) saturate(180%);
+            box-shadow: 0 5px 25px rgba(0, 0, 0, 0.5);
+            border-bottom: 3px solid transparent;
+            border-image: linear-gradient(90deg, #8b7bff, #ffd700, #8b7bff) 1;
+        }
+
+        .logo {
+            width: clamp(80px, 20vw, 140px);
+            height: clamp(80px, 20vw, 140px);
+            margin: 0 auto clamp(0.5rem, 2vw, 1.5rem);
+            animation: float 4s ease-in-out infinite;
+            filter: 
+                drop-shadow(0 0 15px rgba(139, 123, 255, 0.5))
+                drop-shadow(0 0 30px rgba(139, 123, 255, 0.3));
+            transition: all 0.3s ease;
+        }
+
+        .logo:hover {
+            filter: 
+                drop-shadow(0 0 20px rgba(139, 123, 255, 0.7))
+                drop-shadow(0 0 40px rgba(139, 123, 255, 0.5));
+            transform: scale(1.05);
+        }
+
+        h1 {
+            font-size: clamp(1.8rem, 7vw, 3.5rem);
+            letter-spacing: clamp(2px, 1vw, 6px);
+            background: linear-gradient(45deg, 
+                #ffffff 0%, 
+                #8b7bff 30%, 
+                #ffd700 70%, 
+                #ffffff 100%);
+            background-size: 300% auto;
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            animation: shimmer 4s linear infinite;
+            margin-bottom: clamp(0.3rem, 1vw, 0.5rem);
+            text-shadow: 0 2px 10px rgba(0, 0, 0, 0.5);
+            font-weight: 900;
+        }
+
+        .subtitle {
+            font-size: clamp(0.9rem, 2.5vw, 1.3rem);
+            color: #e6e6e6;
+            letter-spacing: clamp(1px, 0.8vw, 3px);
+            margin-top: clamp(0.2rem, 1vw, 0.5rem);
+            text-shadow: 0 2px 8px rgba(0, 0, 0, 0.7);
+            font-weight: 600;
+            opacity: 0.9;
+        }
+
+        /* BOUTONS SOCIAUX */
+        .social-links {
+            display: flex;
+            justify-content: center;
+            gap: clamp(0.8rem, 2vw, 1.5rem);
+            margin-top: clamp(1rem, 3vw, 1.8rem);
+            flex-wrap: wrap;
+            padding: 0 clamp(0.5rem, 2vw, 1rem);
+        }
+
+        .social-btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: clamp(0.3rem, 1vw, 0.6rem);
+            padding: clamp(0.6rem, 1.5vw, 0.9rem) clamp(1rem, 2.5vw, 1.6rem);
+            border-radius: 15px;
+            text-decoration: none;
+            font-size: clamp(0.8rem, 2vw, 1rem);
+            font-weight: 700;
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            border: 2px solid transparent;
+            backdrop-filter: blur(15px);
+            -webkit-backdrop-filter: blur(15px);
+            min-width: fit-content;
+            flex: 1;
+            max-width: 200px;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .social-btn::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, 
+                transparent, 
+                rgba(255, 255, 255, 0.2), 
+                transparent);
+            transition: left 0.7s ease;
+        }
+
+        .social-btn:hover::before {
+            left: 100%;
+        }
+
+        .social-btn:hover {
+            transform: translateY(-5px) scale(1.08);
+            border-color: rgba(255, 255, 255, 0.3);
+        }
+
+        .facebook {
+            background: linear-gradient(135deg, 
+                rgba(24, 119, 242, 0.85) 0%, 
+                rgba(13, 93, 191, 0.85) 100%);
+            color: white;
+            border-color: rgba(24, 119, 242, 0.5);
+        }
+
+        .facebook:hover {
+            box-shadow: 
+                0 10px 25px rgba(24, 119, 242, 0.4),
+                0 0 30px rgba(24, 119, 242, 0.3);
+        }
+
+        .instagram {
+            background: linear-gradient(135deg, 
+                rgba(131, 58, 180, 0.85) 0%, 
+                rgba(253, 29, 29, 0.85) 50%, 
+                rgba(252, 176, 69, 0.85) 100%);
+            color: white;
+            border-color: rgba(253, 29, 29, 0.5);
+        }
+
+        .instagram:hover {
+            box-shadow: 
+                0 10px 25px rgba(253, 29, 29, 0.4),
+                0 0 30px rgba(253, 29, 29, 0.3);
+        }
+
+        .whatsapp {
+            background: linear-gradient(135deg, 
+                rgba(37, 211, 102, 0.85) 0%, 
+                rgba(18, 140, 126, 0.85) 100%);
+            color: white;
+            border-color: rgba(37, 211, 102, 0.5);
+        }
+
+        .whatsapp:hover {
+            box-shadow: 
+                0 10px 25px rgba(37, 211, 102, 0.4),
+                0 0 30px rgba(37, 211, 102, 0.3);
+        }
+
+        /* NAVIGATION */
+        .menu-nav {
+            display: flex;
+            justify-content: center;
+            gap: clamp(0.5rem, 1.5vw, 1rem);
+            flex-wrap: wrap;
+            padding: clamp(1rem, 2.5vw, 1.8rem) clamp(1rem, 2vw, 1.5rem);
+            background: rgba(0, 0, 0, 0.96);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            backdrop-filter: blur(20px) saturate(200%);
+            -webkit-backdrop-filter: blur(20px) saturate(200%);
+            box-shadow: 
+                0 4px 20px rgba(0, 0, 0, 0.7),
+                0 0 0 1px rgba(139, 123, 255, 0.1);
+            border-bottom: 2px solid transparent;
+            border-image: linear-gradient(90deg, transparent, #8b7bff, transparent) 1;
+        }
+
+        .nav-btn {
+            padding: clamp(0.7rem, 1.8vw, 1.2rem) clamp(1rem, 2.5vw, 2rem);
+            background: linear-gradient(135deg, 
+                rgba(26, 26, 26, 0.9) 0%, 
+                rgba(42, 42, 42, 0.95) 100%);
+            border: 2px solid rgba(139, 123, 255, 0.4);
+            border-radius: 15px;
+            color: white;
+            font-size: clamp(0.75rem, 1.8vw, 0.95rem);
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            text-transform: uppercase;
+            letter-spacing: clamp(1px, 0.5vw, 2px);
+            position: relative;
+            overflow: hidden;
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+            flex: 1;
+            min-width: 140px;
+            max-width: 200px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+        }
+
+        .nav-btn::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, 
+                transparent, 
+                rgba(139, 123, 255, 0.4), 
+                transparent);
+            transition: left 0.6s ease;
+        }
+
+        .nav-btn:hover::before {
+            left: 100%;
+        }
+
+        .nav-btn:hover {
+            transform: translateY(-5px) scale(1.05);
+            box-shadow: 
+                0 15px 35px rgba(139, 123, 255, 0.4),
+                inset 0 0 0 1px rgba(255, 215, 0, 0.3);
+            border-color: #ffd700;
+        }
+
+        .nav-btn.active {
+            background: linear-gradient(135deg, 
+                rgba(139, 123, 255, 0.95) 0%, 
+                rgba(106, 91, 255, 0.95) 100%);
+            border-color: #ffd700;
+            box-shadow: 
+                0 10px 30px rgba(139, 123, 255, 0.6),
+                inset 0 0 0 1px rgba(255, 255, 255, 0.2);
+            animation: glow 2s infinite alternate;
+        }
+
+        .nav-btn emoji {
+            font-size: clamp(1rem, 2vw, 1.2rem);
+        }
+
+        /* CONTENU PRINCIPAL */
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: clamp(1rem, 3vw, 2rem);
+            position: relative;
+            z-index: 1;
+        }
+
+        .menu-section {
+            display: none;
+            animation: fadeInScale 0.7s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+
+        .menu-section.active {
+            display: block;
+        }
+
+        /* EN-TÊTE DE SECTION */
+        .section-header {
+            text-align: center;
+            padding: clamp(2rem, 5vw, 3.5rem) clamp(1rem, 3vw, 2rem);
+            margin-bottom: clamp(1.5rem, 4vw, 2.5rem);
+            background: linear-gradient(135deg, 
+                rgba(139, 123, 255, 0.92) 0%, 
+                rgba(106, 91, 255, 0.92) 100%);
+            border-radius: 25px;
+            position: relative;
+            overflow: hidden;
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+            box-shadow: 
+                0 15px 35px rgba(139, 123, 255, 0.3),
+                inset 0 1px 0 rgba(255, 255, 255, 0.2);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .section-header::before {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(circle, 
+                rgba(255, 255, 255, 0.1) 0%, 
+                transparent 70%);
+            animation: shine 6s linear infinite;
+            transform-origin: center;
+        }
+
+        .section-title {
+            font-size: clamp(1.8rem, 5vw, 3.2rem);
+            letter-spacing: clamp(2px, 1vw, 5px);
+            text-shadow: 
+                0 2px 10px rgba(0, 0, 0, 0.5),
+                0 4px 20px rgba(0, 0, 0, 0.3);
+            position: relative;
+            z-index: 1;
+            font-weight: 900;
+            background: linear-gradient(to bottom, #ffffff, #ffe066);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        /* GRID DES PRODUITS */
+        .menu-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(min(100%, 350px), 1fr));
+            gap: clamp(1.2rem, 3vw, 2rem);
+            margin-bottom: clamp(2rem, 5vw, 3.5rem);
+        }
+
+        /* CARTES DE PRODUIT */
+        .menu-card {
+            background: linear-gradient(135deg, 
+                rgba(26, 26, 26, 0.88) 0%, 
+                rgba(42, 42, 42, 0.92) 100%);
+            border: 2px solid rgba(139, 123, 255, 0.3);
+            border-radius: 20px;
+            padding: clamp(1.3rem, 3vw, 2rem);
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            position: relative;
+            overflow: hidden;
+            backdrop-filter: blur(15px);
+            -webkit-backdrop-filter: blur(15px);
+            box-shadow: 
+                0 8px 25px rgba(0, 0, 0, 0.4),
+                inset 0 1px 0 rgba(255, 255, 255, 0.05);
+        }
+
+        .menu-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 2px;
+            background: linear-gradient(90deg, 
+                transparent, 
+                #8b7bff, 
+                #ffd700, 
+                #8b7bff, 
+                transparent);
+            transform: translateX(-100%);
+            transition: transform 0.6s ease;
+        }
+
+        .menu-card:hover::before {
+            transform: translateX(100%);
+        }
+
+        .menu-card:hover {
+            transform: translateY(-8px) scale(1.02);
+            box-shadow: 
+                0 20px 50px rgba(139, 123, 255, 0.4),
+                0 0 0 1px rgba(255, 215, 0, 0.2);
+            border-color: #ffd700;
+        }
+
+        .item-title {
+            font-size: clamp(1.3rem, 3vw, 1.8rem);
+            color: #ffd700;
+            margin-bottom: clamp(0.4rem, 1vw, 0.7rem);
+            text-transform: uppercase;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 15px;
+            font-weight: 700;
+            text-shadow: 0 2px 5px rgba(0, 0, 0, 0.5);
+        }
+
+        .item-price {
+            font-size: clamp(1.2rem, 2.5vw, 1.6rem);
+            color: #fff;
+            text-shadow: 
+                0 0 10px rgba(255, 215, 0, 0.5),
+                0 0 20px rgba(255, 215, 0, 0.2);
+            font-weight: 800;
+            white-space: nowrap;
+            background: linear-gradient(45deg, #ffd700, #ffffff);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .item-desc {
+            color: #d9d9d9;
+            line-height: 1.6;
+            margin-top: clamp(0.3rem, 1vw, 0.6rem);
+            font-family: 'Segoe UI', Arial, sans-serif;
+            font-size: clamp(0.85rem, 2vw, 1rem);
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            opacity: 0.9;
+            font-weight: 500;
+        }
+
+        /* CATÉGORIES */
+        .category-header {
+            background: linear-gradient(90deg, 
+                rgba(139, 123, 255, 0.92) 0%, 
+                rgba(106, 91, 255, 0.92) 100%);
+            padding: clamp(1rem, 2.5vw, 1.8rem) clamp(1rem, 2vw, 1.5rem);
+            border-radius: 18px;
+            margin: clamp(1.5rem, 4vw, 2.5rem) 0 clamp(1rem, 3vw, 1.8rem) 0;
+            text-align: center;
+            font-size: clamp(1.4rem, 3.5vw, 2.2rem);
+            letter-spacing: clamp(1px, 0.8vw, 3px);
+            text-transform: uppercase;
+            box-shadow: 0 10px 30px rgba(139, 123, 255, 0.35);
+            animation: pulse 3s infinite ease-in-out;
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            font-weight: 800;
+            color: white;
+            text-shadow: 0 2px 8px rgba(0, 0, 0, 0.4);
+        }
+
+        /* OPTIONS DE TAILLE */
+        .size-options {
+            display: flex;
+            gap: clamp(0.5rem, 1.5vw, 1rem);
+            margin-top: clamp(0.8rem, 2vw, 1.2rem);
+            flex-wrap: wrap;
+        }
+
+        .size-badge {
+            background: linear-gradient(135deg, #ffd700, #ffed4e);
+            color: #000;
+            padding: clamp(0.4rem, 1vw, 0.6rem) clamp(0.8rem, 1.8vw, 1.2rem);
+            border-radius: 10px;
+            font-weight: 700;
+            font-size: clamp(0.8rem, 1.8vw, 0.95rem);
+            box-shadow: 0 3px 10px rgba(255, 215, 0, 0.3);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            min-width: 70px;
+            text-align: center;
+        }
+
+        /* ITEMS MIS EN AVANT */
+        .highlight-item {
+            border: 3px solid #ffd700;
+            box-shadow: 
+                0 0 35px rgba(255, 215, 0, 0.4),
+                inset 0 0 15px rgba(255, 215, 0, 0.1);
+            position: relative;
+        }
+
+        .highlight-item::after {
+            content: '⭐ POPULAIRE';
+            position: absolute;
+            top: 10px;
+            right: 10px;
+            background: linear-gradient(45deg, #ff0000, #ff8800);
+            color: white;
+            padding: 4px 12px;
+            border-radius: 20px;
+            font-size: 0.7rem;
+            font-weight: bold;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            box-shadow: 0 3px 10px rgba(255, 0, 0, 0.3);
+        }
+
+        /* BOUTON SCROLL TO TOP */
+        .scroll-to-top {
+            position: fixed;
+            bottom: clamp(1.5rem, 4vw, 2.5rem);
+            right: clamp(1rem, 3vw, 2rem);
+            background: linear-gradient(135deg, 
+                rgba(139, 123, 255, 0.95) 0%, 
+                rgba(106, 91, 255, 0.95) 100%);
+            color: white;
+            width: clamp(45px, 8vw, 55px);
+            height: clamp(45px, 8vw, 55px);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            opacity: 0;
+            visibility: hidden;
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            z-index: 999;
+            border: 2px solid #ffd700;
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+            box-shadow: 
+                0 5px 20px rgba(139, 123, 255, 0.5),
+                0 0 0 1px rgba(255, 255, 255, 0.1);
+        }
+
+        .scroll-to-top.visible {
+            opacity: 1;
+            visibility: visible;
+        }
+
+        .scroll-to-top:hover {
+            transform: translateY(-8px) scale(1.15);
+            box-shadow: 
+                0 15px 35px rgba(139, 123, 255, 0.7),
+                0 0 0 2px rgba(255, 215, 0, 0.5);
+        }
+
+        .scroll-to-top svg {
+            width: 50%;
+            height: 50%;
+        }
+
+        /* FOOTER */
+        footer {
+            background: linear-gradient(135deg, 
+                rgba(0, 0, 0, 0.95) 0%, 
+                rgba(26, 26, 26, 0.98) 100%);
+            text-align: center;
+            padding: clamp(2rem, 5vw, 3.5rem) clamp(1rem, 3vw, 2rem);
+            margin-top: clamp(3rem, 6vw, 4.5rem);
+            border-top: 3px solid transparent;
+            border-image: linear-gradient(90deg, 
+                transparent, 
+                #8b7bff, 
+                #ffd700, 
+                #8b7bff, 
+                transparent) 1;
+            position: relative;
+            z-index: 1;
+            backdrop-filter: blur(15px);
+            -webkit-backdrop-filter: blur(15px);
+            box-shadow: 0 -5px 25px rgba(0, 0, 0, 0.5);
+        }
+
+        footer p {
+            margin: clamp(0.4rem, 1vw, 0.7rem) 0;
+            font-size: clamp(0.9rem, 2.2vw, 1.2rem);
+            letter-spacing: clamp(0.5px, 0.5vw, 2px);
+            line-height: 1.5;
+            color: #e6e6e6;
+        }
+
+        .footer-title {
+            font-size: clamp(1.3rem, 3.5vw, 1.8rem) !important;
+            color: #ffd700 !important;
+            margin-bottom: clamp(1rem, 2.5vw, 1.5rem) !important;
+            font-weight: 800;
+            text-shadow: 0 2px 10px rgba(255, 215, 0, 0.3);
+        }
+
+        .footer-socials {
+            display: flex;
+            justify-content: center;
+            gap: clamp(1rem, 2.5vw, 2rem);
+            margin-top: clamp(1.5rem, 4vw, 2.5rem);
+            flex-wrap: wrap;
+        }
+
+        .footer-social-link {
+            color: white;
+            text-decoration: none;
+            font-size: clamp(1.5rem, 4vw, 2.5rem);
+            transition: all 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            width: clamp(50px, 10vw, 60px);
+            height: clamp(50px, 10vw, 60px);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.05);
+            backdrop-filter: blur(5px);
+            -webkit-backdrop-filter: blur(5px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .footer-social-link:hover {
+            transform: translateY(-8px) scale(1.15);
+            background: rgba(255, 255, 255, 0.1);
+            box-shadow: 
+                0 10px 25px rgba(0, 0, 0, 0.3),
+                0 0 20px rgba(139, 123, 255, 0.3);
+        }
+
+        .copyright {
+            margin-top: clamp(1.5rem, 4vw, 2.5rem) !important;
+            color: #8b7bff !important;
+            font-size: clamp(0.8rem, 2vw, 1rem) !important;
+            opacity: 0.8;
+        }
+
+        /* MEDIA QUERIES AVANCÉES */
+        @media (max-width: 1200px) {
+            .menu-grid {
+                grid-template-columns: repeat(auto-fill, minmax(min(100%, 320px), 1fr));
+            }
+        }
+
+        @media (max-width: 992px) {
+            .nav-btn {
+                min-width: 120px;
+                max-width: 180px;
+            }
+            
+            .social-btn {
+                max-width: 180px;
+            }
+            
+            .section-header {
+                padding: 2.5rem 1.5rem;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .menu-nav {
+                padding: 1rem;
+                gap: 0.5rem;
+            }
+            
+            .nav-btn {
+                min-width: 110px;
+                max-width: 160px;
+                font-size: 0.7rem;
+                padding: 0.8rem 1rem;
+            }
+            
+            .social-btn {
+                padding: 0.7rem 1.2rem;
+                font-size: 0.75rem;
+            }
+            
+            .menu-grid {
+                gap: 1.5rem;
+            }
+            
+            .section-title {
+                font-size: 1.8rem;
+            }
+            
+            .category-header {
+                font-size: 1.5rem;
+                padding: 1.2rem 1rem;
+            }
+            
+            .item-title {
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 10px;
+            }
+            
+            .item-price {
+                align-self: flex-end;
+            }
+        }
+
+        @media (max-width: 576px) {
+            .header {
+                padding: 1.5rem 1rem;
+            }
+            
+            .logo {
+                width: 90px;
+                height: 90px;
+            }
+            
+            h1 {
+                font-size: 1.6rem;
+            }
+            
+            .subtitle {
+                font-size: 0.9rem;
+            }
+            
+            .social-links {
+                flex-direction: column;
+                align-items: center;
+            }
+            
+            .social-btn {
+                width: 100%;
+                max-width: 250px;
+            }
+            
+            .menu-nav {
+                flex-direction: column;
+                align-items: center;
+            }
+            
+            .nav-btn {
+                width: 100%;
+                max-width: 250px;
+                margin-bottom: 0.5rem;
+            }
+            
+            .container {
+                padding: 1rem;
+            }
+            
+            .menu-grid {
+                grid-template-columns: 1fr;
+                gap: 1.2rem;
+            }
+            
+            .menu-card {
+                padding: 1.5rem;
+            }
+            
+            .section-header {
+                padding: 2rem 1rem;
+                border-radius: 20px;
+            }
+            
+            .section-title {
+                font-size: 1.5rem;
+            }
+            
+            .scroll-to-top {
+                width: 45px;
+                height: 45px;
+                bottom: 1.5rem;
+                right: 1rem;
+            }
+            
+            .footer-social-link {
+                width: 45px;
+                height: 45px;
+                font-size: 1.3rem;
+            }
+            
+            .floating-text {
+                font-size: 2rem;
+                letter-spacing: 3px;
+            }
+        }
+
+        @media (max-width: 400px) {
+            .nav-btn {
+                min-width: 100%;
+                max-width: 100%;
+            }
+            
+            .item-title {
+                font-size: 1.2rem;
+            }
+            
+            .item-price {
+                font-size: 1.1rem;
+            }
+            
+            .size-badge {
+                padding: 0.4rem 0.8rem;
+                font-size: 0.8rem;
+            }
+            
+            h1 {
+                font-size: 1.4rem;
+            }
+            
+            .floating-text {
+                font-size: 1.5rem;
+                letter-spacing: 2px;
+            }
+        }
+
+        /* ORIENTATION PAYSAGE SUR MOBILE */
+        @media (max-height: 600px) and (orientation: landscape) {
+            .header {
+                padding: 1rem;
+            }
+            
+            .logo {
+                width: 60px;
+                height: 60px;
+                margin-bottom: 0.5rem;
+            }
+            
+            h1 {
+                font-size: 1.4rem;
+                margin-bottom: 0.2rem;
+            }
+            
+            .subtitle {
+                font-size: 0.8rem;
+                margin-top: 0.2rem;
+            }
+            
+            .social-links {
+                margin-top: 0.8rem;
+                gap: 0.5rem;
+            }
+            
+            .social-btn {
+                padding: 0.4rem 0.8rem;
+                font-size: 0.7rem;
+            }
+        }
+
+        /* SUPPORT TOUCH */
+        @media (hover: none) and (pointer: coarse) {
+            .menu-card:hover {
+                transform: none;
+            }
+            
+            .nav-btn:hover, 
+            .social-btn:hover,
+            .footer-social-link:hover,
+            .scroll-to-top:hover {
+                transform: none;
+            }
+            
+            .menu-card:active,
+            .nav-btn:active,
+            .social-btn:active {
+                transform: scale(0.98);
+            }
+        }
+
+        /* MODE HAUTE CONTRASTE POUR ACCESSIBILITÉ */
+        @media (prefers-contrast: high) {
+            .menu-card,
+            .nav-btn,
+            .social-btn,
+            .section-header,
+            .category-header {
+                border-width: 3px;
+                border-color: white;
+            }
+            
+            .item-title {
+                color: #ffd700;
+            }
+        }
+
+        /* RÉDUCTION DES ANIMATIONS SI DEMANDÉ */
+        @media (prefers-reduced-motion: reduce) {
+            * {
+                animation-duration: 0.01ms !important;
+                animation-iteration-count: 1 !important;
+                transition-duration: 0.01ms !important;
+            }
+            
+            .hero-background::before {
+                animation: none;
+            }
+            
+            .floating-text {
+                animation: none;
+                opacity: 0.02;
+            }
+            
+            .particle {
+                animation: none;
+                opacity: 0;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- BACKGROUND AVEC IMAGE ET ANIMATIONS -->
+    <div class="hero-background"></div>
+    
+    <!-- PARTICULES ANIMÉES -->
+    <div class="particles-container" id="particlesContainer"></div>
+    
+    <!-- TEXTES FLOTTANTS ANIMÉS -->
+    <div class="floating-text" style="top: 15%; left: -50%; animation-delay: 0s; animation-duration: 35s;">BLACK RABBIT</div>
+    <div class="floating-text" style="top: 35%; left: -50%; animation-delay: 7s; animation-duration: 40s;">COFFEE SHOP</div>
+    <div class="floating-text" style="top: 55%; left: -50%; animation-delay: 14s; animation-duration: 45s;">KELIBIA</div>
+    <div class="floating-text" style="top: 75%; left: -50%; animation-delay: 21s; animation-duration: 50s;">SINCE 2025</div>
+
+    <!-- HEADER -->
+    <header class="header">
+        <svg class="logo" viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg">
+            <g transform="translate(100, 100)">
+                <ellipse cx="-25" cy="-55" rx="12" ry="40" fill="white" transform="rotate(-20 -25 -55)"/>
+                <ellipse cx="25" cy="-55" rx="12" ry="40" fill="white" transform="rotate(20 25 -55)"/>
+                <ellipse cx="0" cy="-15" rx="35" ry="40" fill="white"/>
+                <ellipse cx="-25" cy="-55" rx="6" ry="25" fill="#8b7bff" transform="rotate(-20 -25 -55)"/>
+                <ellipse cx="25" cy="-55" rx="6" ry="25" fill="#8b7bff" transform="rotate(20 25 -55)"/>
+                <circle cx="12" cy="-20" r="4" fill="#000"/>
+                <ellipse cx="20" cy="-8" rx="3" ry="4" fill="#000"/>
+                <path d="M 20 -5 Q 15 0 10 -2" stroke="#000" stroke-width="2" fill="none"/>
+                <path d="M -20 10 Q 0 25 20 10" fill="white"/>
+            </g>
+        </svg>
+        <h1>BLACK RABBIT</h1>
+        <p class="subtitle">COFFEE SHOP - KELIBIA</p>
+        
+        <div class="social-links">
+            <a href="https://www.facebook.com/profile.php?id=61584148075378&locale=fr_FR" target="_blank" rel="noopener noreferrer" class="social-btn facebook">
+                <svg width="20" height="20" fill="currentColor" viewBox="0 0 24 24">
+                    <path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/>
+                </svg>
+                Facebook
+            </a>
+            <a href="https://www.instagram.com/black_rabbit_kelibia/" target="_blank" rel="noopener noreferrer" class="social-btn instagram">
+                <svg width="20" height="20" fill="currentColor" viewBox="0 0 24 24">
+                    <path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/>
+                </svg>
+                Instagram
+            </a>
+            <a href="https://wa.me/21622787023" target="_blank" rel="noopener noreferrer" class="social-btn whatsapp">
+                <svg width="20" height="20" fill="currentColor" viewBox="0 0 24 24">
+                    <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L0 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.890-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/>
+                </svg>
+                WhatsApp
+            </a>
+        </div>
+    </header>
+
+    <!-- NAVIGATION -->
+    <nav class="menu-nav">
+        <button class="nav-btn active" onclick="showSection('breakfast')" aria-label="Voir la section Petits Déjeuners">
+            <emoji>🥐</emoji> Petits Déjeuners
+        </button>
+        <button class="nav-btn" onclick="showSection('hot-drinks')" aria-label="Voir la section Boissons Chaudes">
+            <emoji>☕</emoji> Hot Drinks
+        </button>
+        <button class="nav-btn" onclick="showSection('cold-drinks')" aria-label="Voir la section Boissons Froides">
+            <emoji>🧊</emoji> Cold Drinks
+        </button>
+        <button class="nav-btn" onclick="showSection('food')" aria-label="Voir la section Nourriture">
+            <emoji>🍽️</emoji> So Tasty
+        </button>
+        <button class="nav-btn" onclick="showSection('desserts')" aria-label="Voir la section Desserts">
+            <emoji>🍰</emoji> So Yummy
+        </button>
+    </nav>
+
+    <!-- CONTENU PRINCIPAL -->
+    <div class="container">
+        <!-- PETITS DÉJEUNERS -->
+        <section id="breakfast" class="menu-section active" aria-labelledby="breakfast-title">
+            <div class="section-header">
+                <h2 class="section-title" id="breakfast-title">LES PETITS DÉJEUNER</h2>
+            </div>
+
+            <div class="menu-grid">
+                <div class="menu-card">
+                    <div class="item-title">
+                        <span>Petit déjeuner express</span>
+                        <span class="item-price">9 DT</span>
+                    </div>
+                    <p class="item-desc">Un croissant ou cake / Une boisson chaude / Un jus frais / Eau 2/1L</p>
+                </div>
+
+                <div class="menu-card">
+                    <div class="item-title">
+                        <span>Waffle Addict</span>
+                        <span class="item-price">15 DT</span>
+                    </div>
+                    <p class="item-desc">Un croissant ou cake / Une boisson chaude / Un jus frais / Eau 2/1L / Waffle (aux fruit de saison / chocolat / caramel beurre salé / chantilly / fruit sec) / Pot de yaourt</p>
+                </div>
+
+                <div class="menu-card">
+                    <div class="item-title">
+                        <span>Fresh toast addict</span>
+                        <span class="item-price">15 DT</span>
+                    </div>
+                    <p class="item-desc">Un croissant ou cake / Une boisson chaude / Un jus frais / Eau 2/1L / Pain perdu aux fruits de saison (chocolat / caramel beurre salé / chantilly / fruit sec) pot de yaourt</p>
+                </div>
+
+                <div class="menu-card highlight-item">
+                    <div class="item-title">
+                        <span>Tasty dreaming</span>
+                        <span class="item-price">19 DT</span>
+                    </div>
+                    <p class="item-desc">Un croissant ou cake / Une boisson chaude / Un jus frais / Eau 2/1L / Omlette du Black Rabbit / Poulet panne / Kaucots rouge / Salade / Pain complet / Fromage frais</p>
+                </div>
+
+                <div class="menu-card highlight-item">
+                    <div class="item-title">
+                        <span>Wake up</span>
+                        <span class="item-price">19 DT</span>
+                    </div>
+                    <p class="item-desc">Un croissant ou cake / Une boisson chaude / Un jus frais / Eau 2/1L / Oeufs brouillés ou oeufs à la coque / Jambon de compagne / Gruyère / Haricot rouge / Salade / Pain complet / Fromage frais</p>
+                </div>
+
+                <div class="menu-card highlight-item">
+                    <div class="item-title">
+                        <span>Club Sando</span>
+                        <span class="item-price">22 DT</span>
+                    </div>
+                    <p class="item-desc">Un croissant ou cake / Une boisson chaude / Un jus frais / Eau 2/1L / Goufre façon chef / Club sandwich (au jambon / omelette / fromage) / Salade / Fromage frais</p>
+                </div>
+
+                <div class="menu-card">
+                    <div class="item-title">
+                        <span>Croissant Addict</span>
+                        <span class="item-price">15 DT</span>
+                    </div>
+                    <p class="item-desc">Une boisson chaude / Un jus frais / Eau 2/1L / Croissant salés façon Black Rabbit / Salade</p>
+                </div>
+
+                <div class="menu-card highlight-item">
+                    <div class="item-title">
+                        <span>Black Rabbit Brunch (for two)</span>
+                        <span class="item-price">37 DT</span>
+                    </div>
+                    <p class="item-desc">Deux boissons chaudes / Deux jus frais / Eau plate 1L / Gaufre (choco / caramel / miel / fruits / fruits sec / chantilly) / Poulet crispy / Omelette maison / Jambon / 2 mini bowly / Fromage frais / Haricots rouge / Salade / Toast / Cake ou croissant / Scramble egg toast</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- HOT DRINKS -->
+        <section id="hot-drinks" class="menu-section" aria-labelledby="hot-drinks-title">
+            <div class="section-header">
+                <h2 class="section-title" id="hot-drinks-title">HOT DRINKS</h2>
+            </div>
+
+            <h3 class="category-header">Classic Hot Drinks</h3>
+            <div class="menu-grid">
+                <div class="menu-card">
+                    <div class="item-title">
+                        <span>Espresso</span>
+                        <span class="item-price">3,5 DT</span>
+                    </div>
+                </div>
+                <div class="menu-card">
+                    <div class="item-title">
+                        <span>Double Espresso</span>
+                        <span class="item-price">4,5 DT</span>
+                    </div>
+                </div>
+                <div class="menu-card">
+                    <div class="item-title">
+                        <span>Espresso Macchiato</span>
+                        <span class="item-price">4 DT</span>
+                    </div>
+                </div>
+                <div class="menu-card">
+                    <div class="item-title">
+                        <span>Americano</span>
+                        <span class="item-price">4 DT</span>
+                    </div>
+                </div>
+                <div class="menu-card">
+                    <div class="item-title">
+                        <span>Cappuccino</span>
+                    </div>
+                    <div class="size-options">
+                        <span class="size-badge">S: 8 DT</span>
+                        <span class="size-badge">M: 9,5 DT</span>
+                    </div>
+                </div>
+                <div class="menu-card">
+                    <div class="item-title">
+                        <span>Vanilla Latte</span>
+                        <span class="item-price">7 DT</span>
+                    </div>
+                </div>
+                <div class="menu-card">
+                    <div class="item-title">
+                        <span>Latte Macchiato</span>
+                    </div>
+                    <div class="size-options">
+                        <span class="size-badge">4,5 DT</span>
+                        <span class="size-badge">5,5 DT</span>
+                    </div>
+                </div>
+                <div class="menu-card">
+                    <div class="item-title">
+                        <span>Hot Chocolate</span>
+                    </div>
+                    <div class="size-options">
+                        <span class="size-badge">9 DT</span>
+                        <span class="size-badge">10,5 DT</span>
+                    </div>
+                </div>
+                <div class="menu-card">
+                    <div class="item-title">
+                        <span>Tea</span>
+                        <span class="item-price">4 DT</span>
+                    </div>
+                </div>
+                <div class="menu-card">
+                    <div class="item-title">
+                        <span>Nespresso</span>
+                        <span class="item-price">6 DT</span>
+                    </div>
+                </div>
+            </div>
+
+            <h3 class="category-header">Classic Macchiato</h3>
+            <div class="menu-grid">
+                <div class="menu-card highlight-item">
+                    <div class="item-title">
+                        <span>Classic Macchiato</span>
+                    </div>
+                    <p class="item-desc">Chocolate / Moka / Hazelnut / Caramel</p>
+                    <div class="size-options">
+                        <span class="size-badge">8,5 DT</span>
+                        <span class="size-badge">10 DT</span>
+                    </div>
+                </div>
+            </div>
+
+            <h3 class="category-header">Special Macchiato</h3>
+            <div class="menu-grid">
+                <div class="menu-card highlight-item">
+                    <div class="item-title">
+                        <span>Special Macchiato</span>
+                    </div>
+                    <p class="item-desc">Nutella / Speculos / Pistachio / Vanilla</p>
+                    <div class="size-options">
+                        <span class="size-badge">10 DT</span>
+                        <span class="size-badge">11,5 DT</span>
+                    </div>
+                </div>
+            </div>
+
+            <h3 class="category-header">Black Rabbit Hot</h3>
+            <div class="menu-grid">
+                <div class="menu-card highlight-item">
+                    <div class="item-title">
+                        <span>Matcha</span>
+                    </div>
+                    <div class="size-options">
+                        <span class="size-badge">10 DT</span>
+                        <span class="size-badge">11,5 DT</span>
+                    </div>
+                </div>
+                <div class="menu-card highlight-item">
+                    <div class="item-title">
+                        <span>V 60 Coffee</span>
+                        <span class="item-price">14,5 DT</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- COLD DRINKS -->
+        <section id="cold-drinks" class="menu-section" aria-labelledby="cold-drinks-title">
+            <div class="section-header">
+                <h2 class="section-title" id="cold-drinks-title">COLD DRINKS</h2>
+            </div>
+
+            <h3 class="category-header">Frappuccino</h3>
+            <div class="menu-grid">
+                <div class="menu-card">
+                    <div class="item-title">
+                        <span>Chocolate / Moka / Hazelnut</span>
+                    </div>
+                    <div class="size-options">
+                        <span class="size-badge">10 DT</span>
+                        <span class="size-badge">11,5 DT</span>
+                    </div>
+                </div>
+                <div class="menu-card">
+                    <div class="item-title">
+                        <span>Strawberry / Caramel</span>
+                    </div>
+                    <div class="size-options">
+                        <span class="size-badge">11 DT</span>
+                        <span class="size-badge">12,5 DT</span>
+                    </div>
+                </div>
+                <div class="menu-card">
+                    <div class="item-title">
+                        <span>Speculos / Nutella / Snikers</span>
+                    </div>
+                    <div class="size-options">
+                        <span class="size-badge">12 DT</span>
+                        <span class="size-badge">13,5 DT</span>
+                    </div>
+                </div>
+            </div>
+
+            <h3 class="category-header">Classic Ice Coffee</h3>
+            <div class="menu-grid">
+                <div class="menu-card">
+                    <div class="item-title">
+                        <span>Ice Americano</span>
+                    </div>
+                    <div class="size-options">
+                        <span class="size-badge">5 DT</span>
+                        <span class="size-badge">6 DT</span>
+                    </div>
+                </div>
+                <div class="menu-card">
+                    <div class="item-title">
+                        <span>Ice Latte</span>
+                    </div>
+                    <div class="size-options">
+                        <span class="size-badge">6 DT</span>
+                        <span class="size-badge">7 DT</span>
+                    </div>
+                </div>
+            </div>
+
+            <h3 class="category-header">Ice Macchiato</h3>
+            <div class="menu-grid">
+                <div class="menu-card highlight-item">
+                    <div class="item-title">
+                        <span>Chocolate / Moka / Hazelnut / Caramel</span>
+                    </div>
+                    <div class="size-options">
+                        <span class="size-badge">8 DT</span>
+                        <span class="size-badge">9,5 DT</span>
+                    </div>
+                </div>
+            </div>
+
+            <h3 class="category-header">Ice</h3>
+            <div class="menu-grid">
+                <div class="menu-card">
+                    <div class="item-title">
+                        <span>Chocolate / Cookies / Vanilla</span>
+                    </div>
+                    <div class="size-options">
+                        <span class="size-badge">8 DT</span>
+                        <span class="size-badge">6 DT</span>
+                    </div>
+                </div>
+                <div class="menu-card">
+                    <div class="item-title">
+                        <span>Noisette / Speculos</span>
+                    </div>
+                    <div class="size-options">
+                        <span class="size-badge">10 DT</span>
+                        <span class="size-badge">11,5 DT</span>
+                    </div>
+                </div>
+                <div class="menu-card highlight-item">
+                    <div class="item-title">
+                        <span>Matcha</span>
+                    </div>
+                    <div class="size-options">
+                        <span class="size-badge">10 DT</span>
+                        <span class="size-badge">11,5 DT</span>
+                    </div>
+                </div>
+            </div>
+
+            <h3 class="category-header">Energetic Mojitos</h3>
+            <div class="menu-grid">
+                <div class="menu-card highlight-item">
+                    <div class="item-title">
+                        <span>Red / Blue / Classic / Pinacolada</span>
+                    </div>
+                    <div class="size-options">
+                        <span class="size-badge">13 DT</span>
+                        <span class="size-badge">14,5 DT</span>
+                    </div>
+                </div>
+            </div>
+
+            <h3 class="category-header">Classic Mojito</h3>
+            <div class="menu-grid">
+                <div class="menu-card">
+                    <div class="item-title">
+                        <span>Red / Blue / Classic / Pinacolada / Blue Berry</span>
+                    </div>
+                    <p class="item-desc">Mangue / Banane / Black Currant / Passion Fruit</p>
+                    <div class="size-options">
+                        <span class="size-badge">10 DT</span>
+                        <span class="size-badge">11,5 DT</span>
+                    </div>
+                </div>
+            </div>
+
+            <h3 class="category-header">Juices</h3>
+            <div class="menu-grid">
+                <div class="menu-card">
+                    <div class="item-title">
+                        <span>Orange</span>
+                    </div>
+                    <div class="size-options">
+                        <span class="size-badge">5 DT</span>
+                        <span class="size-badge">6 DT</span>
+                    </div>
+                </div>
+                <div class="menu-card">
+                    <div class="item-title">
+                        <span>Citronade</span>
+                    </div>
+                    <div class="size-options">
+                        <span class="size-badge">5 DT</span>
+                        <span class="size-badge">6,5 DT</span>
+                    </div>
+                </div>
+                <div class="menu-card">
+                    <div class="item-title">
+                        <span>Fraise / Kiwi / Banane / Ice B / Green B</span>
+                    </div>
+                    <div class="size-options">
+                        <span class="size-badge">7 DT - 9 DT</span>
+                        <span class="size-badge">8,5 DT - 10,5 DT</span>
+                    </div>
+                </div>
+            </div>
+
+            <h3 class="category-header">Milkshake</h3>
+            <div class="menu-grid">
+                <div class="menu-card">
+                    <div class="item-title">
+                        <span>Oreo / Nutella / Speculos</span>
+                        <span class="item-price">10 DT</span>
+                    </div>
+                </div>
+                <div class="menu-card">
+                    <div class="item-title">
+                        <span>Pistachio</span>
+                        <span class="item-price">12 DT</span>
+                    </div>
+                </div>
+                <div class="menu-card highlight-item">
+                    <div class="item-title">
+                        <span>Black Rabbit</span>
+                        <span class="item-price">14 DT</span>
+                    </div>
+                </div>
+            </div>
+
+            <h3 class="category-header">Smoothies</h3>
+            <div class="menu-grid">
+                <div class="menu-card highlight-item">
+                    <div class="item-title">
+                        <span>Smoothies</span>
+                        <span class="item-price">14 DT</span>
+                    </div>
+                    <p class="item-desc">Fraise / Cassis / Pinacolada / Blue Berry / Mangue / Banane / Black Currant / Passion Fruit</p>
+                </div>
+            </div>
+
+            <h3 class="category-header">Soft Drinks</h3>
+            <div class="menu-grid">
+                <div class="menu-card">
+                    <div class="item-title">
+                        <span>Eau Plate</span>
+                        <span class="item-price">3,5 DT</span>
+                    </div>
+                </div>
+                <div class="menu-card">
+                    <div class="item-title">
+                        <span>1/2 Eau</span>
+                        <span class="item-price">2 DT</span>
+                    </div>
+                </div>
+                <div class="menu-card">
+                    <div class="item-title">
+                        <span>Soda</span>
+                        <span class="item-price">4,5 DT</span>
+                    </div>
+                </div>
+            </div>
+
+            <h3 class="category-header">Extra</h3>
+            <div class="menu-grid">
+                <div class="menu-card">
+                    <div class="item-title">
+                        <span>Sirop</span>
+                        <span class="item-price">3 DT</span>
+                    </div>
+                    <p class="item-desc">Caramel / Hazelnut / Chocolat / Strawberry</p>
+                </div>
+                <div class="menu-card">
+                    <div class="item-title">
+                        <span>Non Dairy Milk</span>
+                        <span class="item-price">3 DT</span>
+                    </div>
+                    <p class="item-desc">Lait d'Amande / Avoine</p>
+                </div>
+                <div class="menu-card">
+                    <div class="item-title">
+                        <span>Crème Chantilly</span>
+                        <span class="item-price">3 DT</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- FOOD -->
+        <section id="food" class="menu-section" aria-labelledby="food-title">
+            <div class="section-header">
+                <h2 class="section-title" id="food-title">SO TASTY</h2>
+            </div>
+
+            <h3 class="category-header">Crepes / Gaufres</h3>
+            <div class="menu-grid">
+                <div class="menu-card">
+                    <div class="item-title">
+                        <span>Cheesy</span>
+                        <span class="item-price">13 DT</span>
+                    </div>
+                    <p class="item-desc">Harissa au choix / Mozza / Gruyère / Sauce Fromagère / Fromage Blanc / Salade</p>
+                </div>
+                <div class="menu-card">
+                    <div class="item-title">
+                        <span>Tuna</span>
+                        <span class="item-price">13 DT</span>
+                    </div>
+                    <p class="item-desc">Mozza / Sauce Fromagère / Thon / Salade</p>
+                </div>
+                <div class="menu-card">
+                    <div class="item-title">
+                        <span>Orientale</span>
+                        <span class="item-price">13 DT</span>
+                    </div>
+                    <p class="item-desc">Mozza / Sauce Fromagère / Champignon / Salade</p>
+                </div>
+                <div class="menu-card">
+                    <div class="item-title">
+                        <span>Bombay</span>
+                        <span class="item-price">15 DT</span>
+                    </div>
+                    <p class="item-desc">Mozza / Sauce Fromagère / Viande Hachée / Salade</p>
+                </div>
+                <div class="menu-card">
+                    <div class="item-title">
+                        <span>Tunisienne</span>
+                        <span class="item-price">15 DT</span>
+                    </div>
+                    <p class="item-desc">Mozza / Sauce Fromagère / Thon / Oeuf / Jambon / Salade</p>
+                </div>
+            </div>
+
+            <h3 class="category-header">Club Sandwich ou Croque Monsieur ou Panini</h3>
+            <div class="menu-grid">
+                <div class="menu-card">
+                    <div class="item-title">
+                        <span>Jambon</span>
+                        <span class="item-price">12 DT</span>
+                    </div>
+                </div>
+                <div class="menu-card">
+                    <div class="item-title">
+                        <span>Tuna</span>
+                        <span class="item-price">13 DT</span>
+                    </div>
+                </div>
+                <div class="menu-card">
+                    <div class="item-title">
+                        <span>Poulet Pané</span>
+                        <span class="item-price">13 DT</span>
+                    </div>
+                </div>
+            </div>
+
+            <h3 class="category-header">Tacos</h3>
+            <div class="menu-grid">
+                <div class="menu-card">
+                    <div class="item-title">
+                        <span>Poulet Pané</span>
+                        <span class="item-price">13 DT</span>
+                    </div>
+                </div>
+                <div class="menu-card">
+                    <div class="item-title">
+                        <span>Viande Hachée</span>
+                        <span class="item-price">15 DT</span>
+                    </div>
+                </div>
+            </div>
+
+            <h3 class="category-header">Specials</h3>
+            <div class="menu-grid">
+                <div class="menu-card highlight-item">
+                    <div class="item-title">
+                        <span>Croissant Salé Façon Chef</span>
+                        <span class="item-price">13 DT</span>
+                    </div>
+                </div>
+                <div class="menu-card highlight-item">
+                    <div class="item-title">
+                        <span>Omlette au Choix</span>
+                        <span class="item-price">10 DT</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- DESSERTS -->
+        <section id="desserts" class="menu-section" aria-labelledby="desserts-title">
+            <div class="section-header">
+                <h2 class="section-title" id="desserts-title">SO YUMMY</h2>
+            </div>
+
+            <h3 class="category-header">Crepes / Gaufres / Bubbles Waffles</h3>
+            <div class="menu-grid">
+                <div class="menu-card">
+                    <div class="item-title">
+                        <span>Nutella / Factory Chocolate</span>
+                        <span class="item-price">13 DT</span>
+                    </div>
+                </div>
+                <div class="menu-card">
+                    <div class="item-title">
+                        <span>Pistachio</span>
+                        <span class="item-price">14 DT</span>
+                    </div>
+                </div>
+                <div class="menu-card highlight-item">
+                    <div class="item-title">
+                        <span>Black Rabbit</span>
+                        <span class="item-price">16 DT</span>
+                    </div>
+                </div>
+                <div class="menu-card">
+                    <div class="item-title">
+                        <span>Bianca</span>
+                        <span class="item-price">10 DT</span>
+                    </div>
+                </div>
+            </div>
+
+            <h3 class="category-header">Big Bubbeles (Boules)</h3>
+            <div class="menu-grid">
+                <div class="menu-card">
+                    <div class="item-title">
+                        <span>Nutella / Factory Chocolate</span>
+                        <span class="item-price">13 DT</span>
+                    </div>
+                </div>
+                <div class="menu-card">
+                    <div class="item-title">
+                        <span>Pistachio</span>
+                        <span class="item-price">16 DT</span>
+                    </div>
+                </div>
+                <div class="menu-card highlight-item">
+                    <div class="item-title">
+                        <span>Black Rabbit</span>
+                        <span class="item-price">18 DT</span>
+                    </div>
+                </div>
+                <div class="menu-card">
+                    <div class="item-title">
+                        <span>Bianca</span>
+                        <span class="item-price">13 DT</span>
+                    </div>
+                </div>
+            </div>
+
+            <h3 class="category-header">Tagliatelle</h3>
+            <div class="menu-grid">
+                <div class="menu-card highlight-item">
+                    <div class="item-title">
+                        <span>Tagliatelle</span>
+                        <span class="item-price">18 DT</span>
+                    </div>
+                    <p class="item-desc">Nutella / Fruit de Saison / Fruit Sec / Mascarpone</p>
+                </div>
+            </div>
+
+            <h3 class="category-header">Composer Vos Poffertjes</h3>
+            <div class="menu-grid">
+                <div class="menu-card">
+                    <div class="item-title">
+                        <span>10 Pièces</span>
+                        <span class="item-price">4 DT</span>
+                    </div>
+                </div>
+                <div class="menu-card">
+                    <div class="item-title">
+                        <span>15 Pièces</span>
+                        <span class="item-price">5 DT</span>
+                    </div>
+                </div>
+                <div class="menu-card">
+                    <div class="item-title">
+                        <span>20 Pièces</span>
+                        <span class="item-price">7 DT</span>
+                    </div>
+                </div>
+            </div>
+
+            <h3 class="category-header">Tiramisu Ball</h3>
+            <div class="menu-grid">
+                <div class="menu-card">
+                    <div class="item-title">
+                        <span>5 Pièces</span>
+                        <span class="item-price">9 DT</span>
+                    </div>
+                </div>
+                <div class="menu-card">
+                    <div class="item-title">
+                        <span>10 Pièces</span>
+                        <span class="item-price">12 DT</span>
+                    </div>
+                </div>
+            </div>
+
+            <h3 class="category-header">Classic Desserts</h3>
+            <div class="menu-grid">
+                <div class="menu-card">
+                    <div class="item-title">
+                        <span>Fondant Nutella</span>
+                        <span class="item-price">12 DT</span>
+                    </div>
+                </div>
+                <div class="menu-card">
+                    <div class="item-title">
+                        <span>Tiramisu</span>
+                        <span class="item-price">12 DT</span>
+                    </div>
+                </div>
+                <div class="menu-card">
+                    <div class="item-title">
+                        <span>Cheesecake</span>
+                        <span class="item-price">13 DT</span>
+                    </div>
+                </div>
+            </div>
+
+            <h3 class="category-header">Extra (Make it Extra Special)</h3>
+            <div class="menu-grid">
+                <div class="menu-card">
+                    <div class="item-title">
+                        <span>Fruit Sec / Oreo / Snickers / Lotus / Ferrero / Bueno</span>
+                        <span class="item-price">3 DT</span>
+                    </div>
+                </div>
+                <div class="menu-card">
+                    <div class="item-title">
+                        <span>Nutella / Factory Chocolate</span>
+                        <span class="item-price">5 DT</span>
+                    </div>
+                </div>
+                <div class="menu-card">
+                    <div class="item-title">
+                        <span>Pistachio</span>
+                        <span class="item-price">6 DT</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <!-- BOUTON SCROLL TO TOP -->
+    <div class="scroll-to-top" id="scrollTop" onclick="scrollToTop()" aria-label="Retour en haut">
+        <svg width="24" height="24" fill="none" stroke="currentColor" stroke-width="3" viewBox="0 0 24 24">
+            <path d="M5 15l7-7 7 7"/>
+        </svg>
+    </div>
+
+    <!-- FOOTER -->
+    <footer>
+        <p class="footer-title">🐰 BLACK RABBIT COFFEE SHOP</p>
+        <p>📍 Kelibia, Tunisie</p>
+        <p>☎️ +216 22 787 023</p>
+        <p>⏰ Ouvert tous les jours </p>
+        
+        <div class="footer-socials">
+            <a href="https://www.facebook.com/profile.php?id=61584148075378&locale=fr_FR" target="_blank" rel="noopener noreferrer" class="footer-social-link" aria-label="Page Facebook">
+                <svg width="40" height="40" fill="currentColor" viewBox="0 0 24 24">
+                    <path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/>
+                </svg>
+            </a>
+            <a href="https://www.instagram.com/black_rabbit_kelibia/" target="_blank" rel="noopener noreferrer" class="footer-social-link" aria-label="Page Instagram">
+                <svg width="40" height="40" fill="currentColor" viewBox="0 0 24 24">
+                    <path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/>
+                </svg>
+            </a>
+            <a href="https://wa.me/21622787023" target="_blank" rel="noopener noreferrer" class="footer-social-link" aria-label="Contact WhatsApp">
+                <svg width="40" height="40" fill="currentColor" viewBox="0 0 24 24">
+                    <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L0 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.890-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/>
+                </svg>
+            </a>
+        </div>
+        
+        <p class="copyright">© 2026 Black Rabbit Coffee Shop - Tous droits réservés</p>
+    </footer>
+
+    <script>
+        // Fonction pour changer de section
+        function showSection(sectionId) {
+            // Masquer toutes les sections
+            document.querySelectorAll('.menu-section').forEach(section => {
+                section.classList.remove('active');
+            });
+            
+            // Retirer la classe active de tous les boutons
+            document.querySelectorAll('.nav-btn').forEach(btn => {
+                btn.classList.remove('active');
+            });
+            
+            // Afficher la section sélectionnée
+            document.getElementById(sectionId).classList.add('active');
+            
+            // Ajouter la classe active au bouton cliqué
+            event.currentTarget.classList.add('active');
+            
+            // Scroll doux vers le haut
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+            
+            // Mettre à jour l'URL pour le partage
+            history.pushState(null, '', `#${sectionId}`);
+        }
+
+        // Fonction pour générer les particules
+        function createParticles() {
+            const container = document.getElementById('particlesContainer');
+            const particleCount = Math.min(Math.floor(window.innerWidth / 10), 100);
+            
+            for (let i = 0; i < particleCount; i++) {
+                const particle = document.createElement('div');
+                particle.classList.add('particle');
+                
+                // Taille aléatoire
+                const size = Math.random() * 80 + 20;
+                particle.style.width = `${size}px`;
+                particle.style.height = `${size}px`;
+                
+                // Position de départ aléatoire
+                const startX = Math.random() * 100;
+                particle.style.left = `${startX}vw`;
+                
+                // Délai d'animation aléatoire
+                const delay = Math.random() * 20;
+                particle.style.animationDelay = `${delay}s`;
+                
+                // Durée d'animation aléatoire
+                const duration = 20 + Math.random() * 15;
+                particle.style.animationDuration = `${duration}s`;
+                
+                // Opacité aléatoire
+                const opacity = 0.1 + Math.random() * 0.3;
+                particle.style.opacity = opacity;
+                
+                container.appendChild(particle);
+            }
+        }
+
+        // Fonction scroll to top
+        const scrollTopBtn = document.getElementById('scrollTop');
+        
+        function toggleScrollTopButton() {
+            if (window.pageYOffset > 300) {
+                scrollTopBtn.classList.add('visible');
+            } else {
+                scrollTopBtn.classList.remove('visible');
+            }
+        }
+        
+        function scrollToTop() {
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+        
+        // Gestionnaire d'événements pour les cartes sur mobile
+        function setupTouchEvents() {
+            const menuCards = document.querySelectorAll('.menu-card');
+            
+            menuCards.forEach(card => {
+                card.addEventListener('touchstart', function() {
+                    this.style.transform = 'translateY(-5px) scale(1.01)';
+                });
+                
+                card.addEventListener('touchend', function() {
+                    this.style.transform = 'translateY(0) scale(1)';
+                });
+            });
+        }
+
+        // Gestionnaire de redimensionnement
+        let resizeTimer;
+        function handleResize() {
+            clearTimeout(resizeTimer);
+            resizeTimer = setTimeout(() => {
+                // Recréer les particules pour s'adapter à la nouvelle taille
+                const container = document.getElementById('particlesContainer');
+                container.innerHTML = '';
+                createParticles();
+            }, 250);
+        }
+
+        // Navigation par hash URL
+        function checkHash() {
+            const hash = window.location.hash.substring(1);
+            if (hash && document.getElementById(hash)) {
+                const button = document.querySelector(`[onclick="showSection('${hash}')"]`);
+                if (button) {
+                    button.click();
+                }
+            }
+        }
+
+        // Initialisation
+        document.addEventListener('DOMContentLoaded', function() {
+            // Créer les particules
+            createParticles();
+            
+            // Configurer les événements tactiles
+            if ('ontouchstart' in window) {
+                setupTouchEvents();
+            }
+            
+            // Vérifier le hash de l'URL
+            checkHash();
+            
+            // Configurer le bouton scroll to top
+            window.addEventListener('scroll', toggleScrollTopButton);
+            
+            // Configurer le redimensionnement
+            window.addEventListener('resize', handleResize);
+            
+            // Initialiser l'état du bouton
+            toggleScrollTopButton();
+            
+            // Ajouter des événements pour les cartes sur desktop
+            if (!('ontouchstart' in window)) {
+                document.querySelectorAll('.menu-card').forEach(card => {
+                    card.addEventListener('mouseenter', function() {
+                        this.style.transform = 'translateY(-8px) scale(1.02)';
+                    });
+                    
+                    card.addEventListener('mouseleave', function() {
+                        this.style.transform = 'translateY(0) scale(1)';
+                    });
+                });
+            }
+        });
+
+        // Gestionnaire d'erreurs pour les images
+        window.addEventListener('error', function(e) {
+            if (e.target.tagName === 'IMG') {
+                console.warn('Image non chargée:', e.target.src);
+                // Remplacer par une couleur de fond si l'image ne charge pas
+                const heroBg = document.querySelector('.hero-background');
+                if (heroBg) {
+                    heroBg.style.background = 'linear-gradient(45deg, #000, #1a1a1a, #000)';
+                }
+            }
+        }, true);
+    </script>
+</body>
+</html>
